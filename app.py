@@ -1,14 +1,5 @@
-MUC_PHAT = 5000
-thiet_bi = [ 
-{"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0}, 
-{"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0}, 
-{"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0}, 
-] 
-def muon_thiet_bi(ma_tb, ma_sv, so_ngay): 
-pass 
-def xem_dang_muon(): 
-pass 
-def tra_thiet_bi(ma_tb, so_ngay_giu): 
-pass 
-if __name__ == "__main__": 
-print("Quản lý thiết bị phòng Lab")
+def xem_dang_muon():
+    ds_dang_muon = [tb for tb in thiet_bi if tb["nguoi_muon"] is not None]
+    for tb in ds_dang_muon:
+        print(f"{tb['ma']} - {tb['ten']} - Người mượn: {tb['nguoi_muon']} - Số ngày: {tb['so_ngay']}")
+    return len(ds_dang_muon)
